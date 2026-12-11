@@ -1,0 +1,38 @@
+// DAX measures in the Manufacturing Line Productivity semantic model (table: Batches)
+
+[Batch Count] =
+    COUNTROWS ( Batches )
+
+[Total Minutes] =
+    SUM ( Batches[Batch Minutes] )
+
+[Minimum Minutes] =
+    SUM ( Batches[Min Minutes] )
+
+[Line Efficiency] =
+    DIVIDE ( [Minimum Minutes], [Total Minutes] )
+
+[Downtime Minutes] =
+    SUM ( Downtime[Minutes] )
+
+[Downtime per Batch] =
+    DIVIDE ( [Downtime Minutes], [Batch Count] )
+
+[Share of Downtime] =
+    DIVIDE ( [Downtime Minutes], CALCULATE ( [Downtime Minutes], REMOVEFILTERS ( Causes ) ) )
+
+[Operator Error Minutes] =
+    CALCULATE ( [Downtime Minutes], Causes[Operator Error] = TRUE () )
+
+[Operator Error Share] =
+    DIVIDE ( [Operator Error Minutes], CALCULATE ( [Downtime Minutes], REMOVEFILTERS ( Causes ) ) )
+
+[Cumulative Share] =
+    VAR ThisCause = [Downtime Minutes]
+    VAR AllDowntime = CALCULATE ( [Downtime Minutes], REMOVEFILTERS ( Causes ) )
+    VAR RunningTotal =
+    SUMX (
+    FILTER ( ALL ( Causes[Cause] ), CALCULATE ( [Downtime Minutes] ) >= ThisCause ),
+    CALCULATE ( [Downtime Minutes] )
+    )
+    RETURN IF ( NOT ISBLANK ( ThisCause ), DIVIDE ( RunningTotal, AllDowntime ) )

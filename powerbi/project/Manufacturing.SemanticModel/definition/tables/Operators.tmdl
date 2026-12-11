@@ -1,0 +1,20 @@
+table Operators
+	lineageTag: 3a81ea0b-59ac-4f53-bc55-de74b42eddd2
+
+	column Operator
+		dataType: string
+		lineageTag: 7029d03d-2691-449c-a65d-dc49011ae8e6
+		summarizeBy: none
+		sourceColumn: Operator
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Operators = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Batches, {"Operator"}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

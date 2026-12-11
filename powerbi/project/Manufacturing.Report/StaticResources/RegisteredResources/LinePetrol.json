@@ -1,0 +1,112 @@
+{
+  "name": "LinePetrol.json",
+  "dataColors": [
+    "#0F4C5C",
+    "#C0652A",
+    "#7FA6AE",
+    "#C5D5D8",
+    "#E7B48F",
+    "#5B6E74"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#14262C",
+  "tableAccent": "#C0652A",
+  "textClasses": {
+    "label": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#14262C",
+      "fontSize": 12
+    },
+    "title": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#14262C",
+      "fontSize": 16
+    },
+    "callout": {
+      "fontFace": "Aptos, 'Segoe UI', sans-serif",
+      "color": "#0F4C5C",
+      "fontSize": 24
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "radius": 12,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0A3440"
+              }
+            },
+            "transparency": 88,
+            "position": "Outer",
+            "preset": "Custom",
+            "shadowBlur": 16,
+            "shadowDistance": 3,
+            "angle": 90
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 12,
+            "bottom": 8,
+            "left": 14,
+            "right": 14
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineColor": {
+              "solid": {
+                "color": "#ECECEE"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#14262C"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#14262C"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+relationship 6a373282-f8d5-4553-a9f3-34346f9ed048
+	fromColumn: Batches.Product
+	toColumn: Products.Product
+
+relationship 4d26df2f-1223-4373-97bd-11c533708700
+	fromColumn: Batches.Operator
+	toColumn: Operators.Operator
+
+relationship 9085ab8a-22c1-423a-8746-df204d70bb5e
+	fromColumn: Batches.Date
+	toColumn: Dates.Date
+
+relationship 86fe0f19-4001-49e9-bb37-3251a95ee629
+	fromColumn: Downtime.Batch
+	toColumn: Batches.Batch
+
+relationship e4196f35-37fb-4485-bec6-b10619c1ad85
+	fromColumn: Downtime.Factor
+	toColumn: Causes.Factor

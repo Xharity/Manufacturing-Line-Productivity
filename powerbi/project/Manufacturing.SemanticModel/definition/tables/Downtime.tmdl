@@ -1,0 +1,48 @@
+table Downtime
+	lineageTag: 54c4c0c3-1cae-4e65-9d1a-8c836bc9e141
+
+	column Batch
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4245dc03-dd8b-49d4-b897-181304f8c31c
+		summarizeBy: none
+		sourceColumn: Batch
+
+		annotation SummarizationSetBy = Automatic
+
+	column Factor
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: c5bc543b-51b8-47af-8171-a4c3d80dad42
+		summarizeBy: none
+		sourceColumn: Factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutes
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b4852afb-cdeb-4fa7-91f6-8f88f5d93c67
+		summarizeBy: sum
+		sourceColumn: Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Downtime = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Manufacturing_Line_Productivity.xlsx"), null, true),
+				    Sheet = Source{[Item = "Line downtime", Kind = "Sheet"]}[Data],
+				    SkipTitle = Table.Skip(Sheet, 1),
+				    Headers = Table.PromoteHeaders(SkipTitle, [PromoteAllScalars = true]),
+				    Unpivoted = Table.UnpivotOtherColumns(Headers, {"Batch"}, "Factor", "Minutes"),
+				    Typed = Table.TransformColumnTypes(Unpivoted, {{"Batch", Int64.Type}, {"Factor", Int64.Type}, {"Minutes", Int64.Type}}),
+				    WithTime = Table.SelectRows(Typed, each [Minutes] <> null and [Minutes] > 0)
+				in
+				    WithTime
+
+	annotation PBI_ResultType = Table

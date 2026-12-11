@@ -1,0 +1,13 @@
+factor_id,factor,operator_error,cause_group
+1,Emergency stop,false,Equipment and supply
+2,Batch change,true,Operator error
+3,Labeling error,false,Equipment and supply
+4,Inventory shortage,false,Equipment and supply
+5,Product spill,true,Operator error
+6,Machine adjustment,true,Operator error
+7,Machine failure,false,Equipment and supply
+8,Batch coding error,true,Operator error
+9,Conveyor belt jam,false,Equipment and supply
+10,Calibration error,true,Operator error
+11,Label switch,true,Operator error
+12,Other,false,Equipment and supply

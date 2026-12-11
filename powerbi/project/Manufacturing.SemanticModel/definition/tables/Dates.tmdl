@@ -1,0 +1,31 @@
+table Dates
+	lineageTag: e1291312-8611-4bad-bb67-5e54437cfbc7
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 48c3fd37-cd92-41ff-b215-e84814d92cf9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: string
+		lineageTag: 9a094dea-760e-41c3-b1ee-4a0a3d41c6df
+		summarizeBy: none
+		sourceColumn: Day
+		sortByColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Batches, {"Date"})),
+				    Label = Table.AddColumn(Source, "Day", each Date.ToText([Date], "ddd d MMM"), type text)
+				in
+				    Label
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,4 @@
+expression DataFolder = "C:\Users\BUSINESS-ANALSYT\Downloads\CY DATA\Manufacturing downtime\Project\data\raw\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 2d16130c-637b-48b5-88c9-0052320862d1
+
+	annotation PBI_ResultType = Text

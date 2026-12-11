@@ -1,0 +1,6 @@
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+*.pyc
+__pycache__/
+data/*.duckdb
+node_modules/

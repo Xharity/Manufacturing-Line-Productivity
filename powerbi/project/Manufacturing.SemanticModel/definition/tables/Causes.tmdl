@@ -1,0 +1,51 @@
+table Causes
+	lineageTag: 2c7a15be-d7f3-4ceb-b0ed-eb0c1915ec28
+
+	column Factor
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: dc79e8e8-7707-4f4d-b677-0b11ffc9492c
+		summarizeBy: none
+		sourceColumn: Factor
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cause
+		dataType: string
+		lineageTag: c48ff480-b212-4b13-af1f-7fa62b790602
+		summarizeBy: none
+		sourceColumn: Cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operator Error'
+		dataType: boolean
+		lineageTag: ecad86a1-54f1-4974-a1cb-664adc769927
+		summarizeBy: none
+		sourceColumn: Operator Error
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cause Group'
+		dataType: string
+		lineageTag: 10c1525a-afc3-434b-94bd-ca5e34f81895
+		summarizeBy: none
+		sourceColumn: Cause Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Causes = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Manufacturing_Line_Productivity.xlsx"), null, true),
+				    Headers = Table.PromoteHeaders(Source{[Item = "Downtime factors", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Factor", Int64.Type}, {"Description", type text}, {"Operator Error", type text}}),
+				    Flag = Table.TransformColumns(Typed, {{"Operator Error", each Text.Trim(_) = "Yes", type logical}}),
+				    Renamed = Table.RenameColumns(Flag, {{"Description", "Cause"}}),
+				    Group = Table.AddColumn(Renamed, "Cause Group", each if [Operator Error] then "Operator error" else "Equipment and supply", type text)
+				in
+				    Group
+
+	annotation PBI_ResultType = Table

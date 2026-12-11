@@ -1,0 +1,57 @@
+table Products
+	lineageTag: b56211cc-f0a7-47c3-95e3-679f5656a72a
+
+	column Product
+		dataType: string
+		lineageTag: c7c64d55-9b50-4fbe-a719-3cf4d9f181ea
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flavour
+		dataType: string
+		lineageTag: 76da03a0-febd-493a-bc6f-c1733b08c157
+		summarizeBy: none
+		sourceColumn: Flavour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: string
+		lineageTag: 5e684f96-33fd-4cd9-a2d7-bd7f5d9f3480
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Minimum Batch Minutes'
+		dataType: int64
+		formatString: 0
+		lineageTag: a0cb0b17-d625-418a-9871-d7697e4ba594
+		summarizeBy: none
+		sourceColumn: Minimum Batch Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Label'
+		dataType: string
+		lineageTag: 9fa71a59-6324-4c73-830e-07f524329a26
+		summarizeBy: none
+		sourceColumn: Product Label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFolder & "Manufacturing_Line_Productivity.xlsx"), null, true),
+				    Headers = Table.PromoteHeaders(Source{[Item = "Products", Kind = "Sheet"]}[Data], [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Product", type text}, {"Flavor", type text}, {"Size", type text}, {"Min batch time", Int64.Type}}),
+				    Renamed = Table.RenameColumns(Typed, {{"Flavor", "Flavour"}, {"Min batch time", "Minimum Batch Minutes"}}),
+				    Label = Table.AddColumn(Renamed, "Product Label", each [Flavour] & " " & [Size], type text)
+				in
+				    Label
+
+	annotation PBI_ResultType = Table
